@@ -1,0 +1,1385 @@
+/* ==========================================================================
+   THIÊN THANH THỜI TỐNG — BẢNG TOKEN & HỆ THỐNG THỊ GIÁC
+   Mỹ học gốm Nhữ Diêu (天青), mực tùng yên trầm và ấn triện chu sa
+   ========================================================================== */
+
+:root {
+  /* Sắc nền Thiên Thanh & giấy Tuyên ánh ngọc */
+  --celadon-ground: #dde7e4;
+  --celadon-surface: #eaf1ef;
+  --celadon-paper: #f2f6f4;
+  --celadon-band: #d4e0dc;
+  --celadon-tint-soft: rgba(44, 95, 93, 0.06);
+  --celadon-tint-hover: rgba(44, 95, 93, 0.11);
+
+  /* Mực tùng yên & sắc mực pha sắc ngọc (không dùng xám trung tính) */
+  --ink-primary: #172726;
+  --ink-secondary: #314947;
+  --ink-quiet: #415b59;
+
+  /* Điểm nhấn Thiên Thanh đậm & Ấn chu sa (dùng tiết chế) */
+  --accent-jade: #295957;
+  --accent-jade-hover: #1e4543;
+  --accent-on-jade: #f3f7f5;
+  --cinnabar: #a6342a;
+  --cinnabar-deep: #85251d;
+  --cinnabar-soft: rgba(166, 52, 42, 0.09);
+
+  /* Đường viền mảnh kiểu sách tuyến trang thời Tống */
+  --hairline: rgba(23, 39, 38, 0.14);
+  --hairline-strong: rgba(23, 39, 38, 0.28);
+  --hairline-jade: rgba(41, 89, 87, 0.38);
+
+  /* Kiểu chữ: Noto Serif (cùng hệ Tống thể) + Be Vietnam Pro (tiếng Việt) */
+  --font-display: "Noto Serif", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hanzi: "Noto Serif SC", "Noto Serif", serif;
+
+  /* Khoảng cách & bố cục */
+  --container: 1120px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --header-h: 64px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Đường cong chuyển động mượn nhịp bút lực */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   NỀN TẢNG & BỀ MẶT TRÌNH DUYỆT
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  background-color: var(--celadon-ground);
+  color: var(--ink-primary);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-primary);
+  background-color: var(--celadon-ground);
+  overflow-x: clip;
+  position: relative;
+}
+
+::selection {
+  background-color: rgba(41, 89, 87, 0.22);
+  color: var(--ink-primary);
+}
+
+/* Thanh cuộn đồng điệu Thiên Thanh */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--celadon-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(41, 89, 87, 0.28);
+  border-radius: 999px;
+  border: 2px solid var(--celadon-ground);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(41, 89, 87, 0.45);
+}
+
+/* Vòng lấy nét bàn phím rõ nét (WCAG AAA) */
+:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Liên kết bỏ qua điều hướng cho bàn phím */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 18px;
+  background: var(--ink-primary);
+  color: var(--celadon-paper);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: top 180ms var(--ease-ink);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   HIỆU ỨNG CON TRỎ: VẦNG KHÓI LAM & GỢN SÓNG MẶT NƯỚC
+   (Chỉ sử dụng transform và opacity trên GPU; tự tắt ở chế độ perf-lite)
+   ========================================================================== */
+
+.cursor-mist {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(62, 122, 118, 0.13) 0%,
+    rgba(92, 146, 140, 0.06) 42%,
+    rgba(221, 231, 228, 0) 72%
+  );
+  transform: translate3d(-500px, -500px, 0);
+  transition: opacity 420ms var(--ease-ink);
+  will-change: transform, opacity;
+}
+
+.cursor-mist.is-visible {
+  opacity: 1;
+}
+
+.ripple-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.water-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(41, 89, 87, 0.42);
+  transform: scale(0.4);
+  opacity: 0.7;
+  animation: waterRippleExpand 920ms var(--ease-ink) forwards;
+}
+
+.water-ripple::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(41, 89, 87, 0.24);
+  animation: waterRippleEcho 920ms var(--ease-ink) forwards;
+}
+
+.water-ripple.is-cinnabar {
+  border-color: rgba(166, 52, 42, 0.48);
+}
+
+.water-ripple.is-cinnabar::after {
+  border-color: rgba(166, 52, 42, 0.24);
+}
+
+@keyframes waterRippleExpand {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(7.5);
+    opacity: 0;
+  }
+}
+
+@keyframes waterRippleEcho {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+}
+
+html.perf-lite .cursor-mist,
+html.perf-lite .ripple-layer {
+  display: none;
+}
+
+/* ==========================================================================
+   THANH ĐIỀU HƯỚNG THANH THOÁT
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--header-h);
+  background-color: rgba(221, 231, 228, 0.92);
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 220ms var(--ease-ink), border-color 220ms var(--ease-ink);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(234, 241, 239, 0.96);
+  border-bottom-color: rgba(23, 39, 38, 0.18);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-h);
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-height: 44px;
+  padding-inline: 2px;
+}
+
+.seal-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--cinnabar);
+  border-radius: 3px;
+  color: var(--cinnabar);
+  font-family: var(--font-hanzi);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  background-color: rgba(166, 52, 42, 0.04);
+  transition: background-color 220ms var(--ease-ink), color 220ms var(--ease-ink);
+}
+
+.brand:hover .seal-mini {
+  background-color: var(--cinnabar);
+  color: var(--celadon-paper);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 200ms var(--ease-ink);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 9px;
+  height: 1.5px;
+  background-color: var(--accent-jade);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--ease-ink), background-color 200ms var(--ease-ink);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.is-active::after {
+  background-color: var(--cinnabar);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  transition: border-color 180ms var(--ease-ink), background-color 180ms var(--ease-ink);
+}
+
+.menu-toggle:hover {
+  border-color: var(--hairline-strong);
+  background-color: var(--celadon-tint-soft);
+}
+
+.menu-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.mobile-nav {
+  border-top: 1px solid var(--hairline);
+  background-color: var(--celadon-surface);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px 16px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 4px;
+  font-size: 1rem;
+  color: var(--ink-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mobile-nav-link:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   MÀN HÌNH 1 — PHẦN MỞ ĐẦU (HERO THIÊN THANH · HOÀNG SƠN MÂY MÙ)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: min(calc(100svh - var(--header-h)), 820px);
+  display: flex;
+  align-items: center;
+  padding-top: clamp(64px, 10vh, 112px);
+  padding-bottom: clamp(64px, 10vh, 112px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-backdrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 64%;
+  opacity: 0.68;
+  filter: saturate(0.54) contrast(1.02) brightness(1.03);
+  transform: translate3d(0, 0, 0) scale(1.03);
+  will-change: transform;
+}
+
+/* Lớp sương Thiên Thanh hòa mượt ảnh Hoàng Sơn vào nền xám ngọc */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      102deg,
+      rgba(221, 231, 228, 0.94) 0%,
+      rgba(221, 231, 228, 0.82) 38%,
+      rgba(221, 231, 228, 0.28) 68%,
+      rgba(212, 224, 220, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(221, 231, 228, 0.68) 0%,
+      rgba(221, 231, 228, 0.08) 44%,
+      rgba(221, 231, 228, 0.78) 100%
+    );
+}
+
+/* Làn mây sương thứ hai dịch chuyển khẽ theo con trỏ */
+.hero-mist-veil {
+  position: absolute;
+  inset: -16px;
+  background: radial-gradient(
+    ellipse 52% 44% at 74% 36%,
+    rgba(242, 246, 244, 0.36) 0%,
+    rgba(221, 231, 228, 0) 68%
+  );
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.hero-main {
+  max-width: 720px;
+}
+
+/* Nhịp mở trang tinh tế một lần duy nhất (không ẩn nội dung nếu JS tắt) */
+@keyframes heroArrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-main {
+  animation: heroArrive 700ms var(--ease-ink) both;
+}
+
+.hero-avatar-slot {
+  margin-bottom: 24px;
+}
+
+.hero-avatar-frame {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--hairline-strong);
+  padding: 3px;
+  background: var(--celadon-paper);
+}
+
+.hero-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.hero-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 5.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+/* Ấn triện chu sa vuông tinh xảo cạnh tên */
+.seal-stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  background: rgba(166, 52, 42, 0.05);
+  border: 1.5px solid var(--cinnabar);
+  border-radius: 4px;
+  color: var(--cinnabar);
+  flex-shrink: 0;
+  transition:
+    transform 220ms var(--ease-ink),
+    background-color 240ms var(--ease-ink),
+    color 240ms var(--ease-ink),
+    box-shadow 240ms var(--ease-ink);
+}
+
+.seal-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(166, 52, 42, 0.45);
+  border-radius: 2px;
+  font-family: var(--font-hanzi);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.seal-stamp:hover {
+  background-color: var(--cinnabar);
+  color: var(--celadon-paper);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(166, 52, 42, 0.34);
+}
+
+.seal-stamp:hover .seal-inner {
+  border-color: rgba(242, 246, 244, 0.48);
+}
+
+.seal-stamp:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.hero-epigraph {
+  margin: 22px 0 0;
+  max-width: 52ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.04rem, 1.65vw, 1.28rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    transform 180ms var(--ease-ink),
+    background-color 200ms var(--ease-ink),
+    border-color 200ms var(--ease-ink),
+    color 200ms var(--ease-ink);
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 200ms var(--ease-ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-jade);
+  color: var(--accent-on-jade);
+  border-color: var(--accent-jade);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-jade-hover);
+  border-color: var(--accent-jade-hover);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover svg {
+  transform: translateY(2px);
+}
+
+.btn-secondary {
+  background-color: rgba(242, 246, 244, 0.78);
+  color: var(--ink-primary);
+  border-color: var(--hairline-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--celadon-paper);
+  border-color: var(--accent-jade);
+  color: var(--accent-jade);
+  transform: translateY(-2px);
+}
+
+/* Chữ dọc đề biên bên phải kiểu tranh cuộn Tống */
+.hero-marginalia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-secondary);
+  user-select: none;
+}
+
+.marginalia-rule {
+  display: block;
+  width: 1px;
+  height: 54px;
+  background-color: rgba(23, 39, 38, 0.34);
+}
+
+.marginalia-rule-short {
+  height: 28px;
+}
+
+.marginalia-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-hanzi);
+  font-size: 0.94rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   MÀN HÌNH 2 — THƯ ÁN: ĐÌNH CỔ TÔ CHÂU, GIỚI THIỆU (序) & LIÊN HỆ (訊)
+   ========================================================================== */
+
+.desk-section {
+  padding-top: clamp(56px, 7.5vw, 96px);
+  padding-bottom: clamp(56px, 7.5vw, 96px);
+  background-color: var(--celadon-surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Khung ảnh thật kiến trúc Giang Nam (không chữ đè, không chú thích dưới ảnh) */
+.garden-plate {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 26vw, 310px);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background-color: var(--celadon-band);
+  margin-bottom: clamp(40px, 5.5vw, 64px);
+}
+
+.garden-plate::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(242, 246, 244, 0.42);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.garden-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  filter: saturate(0.76) contrast(0.98);
+  transition: transform 640ms var(--ease-ink), filter 480ms var(--ease-ink);
+}
+
+.garden-plate:hover .garden-plate-img {
+  transform: scale(1.025);
+  filter: saturate(0.86) contrast(1);
+}
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 5.5vw, 72px);
+  align-items: start;
+}
+
+.desk-column {
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+/* Chữ Hán nhỏ đặt ngang cạnh tiêu đề (không xếp trên đầu) */
+.hanzi-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 5px;
+  font-family: var(--font-hanzi);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--ink-quiet);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background-color: rgba(242, 246, 244, 0.65);
+  line-height: 1;
+}
+
+/* ==========================================================================
+   KHUNG LƯU BẠCH TINH TẾ (TRẠNG THÁI ĐANG CẬP NHẬT)
+   ========================================================================== */
+
+.luu-bach {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  min-height: 186px;
+  padding: 32px 28px;
+  background-color: var(--celadon-paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  transition: border-color 260ms var(--ease-ink), background-color 260ms var(--ease-ink);
+}
+
+/* Căn phẳng đáy khung Giới thiệu với sổ Liên hệ 4 dòng trên desktop */
+.desk-intro .luu-bach {
+  min-height: 236px;
+}
+
+/* Dấu góc mảnh mô phỏng khung bản khắc Tống đại */
+.luu-bach::before,
+.luu-bach::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  transition: border-color 260ms var(--ease-ink);
+}
+
+.luu-bach::before {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid var(--hairline-strong);
+  border-left: 1px solid var(--hairline-strong);
+}
+
+.luu-bach::after {
+  right: 7px;
+  bottom: 7px;
+  border-right: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.luu-bach:hover {
+  border-color: var(--hairline-jade);
+}
+
+.luu-bach:hover::before,
+.luu-bach:hover::after {
+  border-color: var(--accent-jade);
+}
+
+.luu-bach-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-jade);
+  opacity: 0.88;
+}
+
+.luu-bach-text {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--ink-quiet);
+  text-wrap: pretty;
+}
+
+/* Nội dung Giới thiệu khi người dùng điền vào data.js */
+.intro-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.intro-prose p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-secondary);
+}
+
+.intro-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px 24px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.intro-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.intro-meta-label {
+  font-size: 0.82rem;
+  color: var(--ink-quiet);
+}
+
+.intro-meta-value {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   DANH SÁCH 4 KÊNH LIÊN HỆ
+   ========================================================================== */
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 200ms var(--ease-ink);
+}
+
+.contact-item:hover {
+  background-color: var(--celadon-tint-soft);
+}
+
+.contact-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 6px;
+  text-decoration: none;
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--celadon-paper);
+  color: var(--accent-jade);
+  flex-shrink: 0;
+  transition:
+    border-color 200ms var(--ease-ink),
+    background-color 200ms var(--ease-ink),
+    color 200ms var(--ease-ink);
+}
+
+.contact-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-link:hover .contact-icon {
+  border-color: var(--accent-jade);
+  background-color: var(--accent-jade);
+  color: var(--accent-on-jade);
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.contact-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-quiet);
+  line-height: 1.3;
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-quiet);
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: transform 200ms var(--ease-ink), color 200ms var(--ease-ink);
+}
+
+.contact-link:hover .contact-arrow {
+  color: var(--accent-jade);
+  transform: translate(2px, -2px);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  margin-right: 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-quiet);
+  flex-shrink: 0;
+  transition:
+    border-color 180ms var(--ease-ink),
+    background-color 180ms var(--ease-ink),
+    color 180ms var(--ease-ink);
+}
+
+.copy-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.copy-btn:hover {
+  border-color: var(--hairline-jade);
+  background-color: var(--celadon-paper);
+  color: var(--accent-jade);
+}
+
+/* ==========================================================================
+   MÀN HÌNH 3 — SONG CỘT: KỸ NĂNG (技) & THÀNH TÍCH (績)
+   ========================================================================== */
+
+.folio-section {
+  padding-top: clamp(56px, 7.5vw, 96px);
+  padding-bottom: clamp(56px, 7.5vw, 96px);
+  background-color: var(--celadon-ground);
+}
+
+.folio-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+
+.folio-divider {
+  width: 1px;
+  height: 100%;
+  min-height: 240px;
+  background-color: var(--hairline);
+}
+
+.folio-col {
+  min-width: 0;
+}
+
+/* Giao diện danh sách Kỹ năng khi được điền dữ liệu */
+.skill-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.skill-row {
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 200ms var(--ease-ink);
+}
+
+.skill-row:hover {
+  background-color: var(--celadon-tint-soft);
+}
+
+.skill-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.skill-cat {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-jade);
+  white-space: nowrap;
+}
+
+.skill-detail {
+  margin: 6px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Giao diện danh sách Thành tích khi được điền dữ liệu */
+.achievement-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.achievement-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 200ms var(--ease-ink);
+}
+
+.achievement-row:hover {
+  background-color: var(--celadon-tint-soft);
+}
+
+.achievement-year {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cinnabar);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.achievement-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.achievement-issuer {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-quiet);
+}
+
+.achievement-detail {
+  margin: 6px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   LẠC KHOẢN CUỐI TRANG (FOOTER)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--celadon-band);
+  border-top: 1px solid var(--hairline);
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+}
+
+.footer-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+}
+
+.seal-mini-quiet {
+  width: 22px;
+  height: 22px;
+  font-size: 0.76rem;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.footer-sep,
+.footer-tag {
+  color: var(--ink-quiet);
+}
+
+.footer-credits {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-quiet);
+}
+
+/* ==========================================================================
+   THÔNG BÁO NỔI (TOAST)
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 200;
+  max-width: min(460px, calc(100vw - 32px));
+  padding: 11px 18px;
+  background-color: var(--ink-primary);
+  color: var(--celadon-paper);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(242, 246, 244, 0.16);
+  box-shadow: 0 12px 28px -10px rgba(23, 39, 38, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, 10px, 0);
+  transition: opacity 220ms var(--ease-ink), transform 220ms var(--ease-ink);
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* ==========================================================================
+   ĐÁP ỨNG ĐA MÀN HÌNH (TABLET & DI ĐỘNG)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .desk-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .desk-intro .luu-bach {
+    min-height: 172px;
+  }
+
+  .folio-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .folio-divider {
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    min-height: calc(100svh - var(--header-h));
+    padding-top: 56px;
+    padding-bottom: 68px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-marginalia {
+    display: none;
+  }
+
+  .hero-heading-row {
+    gap: 12px;
+  }
+
+  .seal-stamp {
+    width: 40px;
+    height: 40px;
+  }
+
+  .seal-inner {
+    font-size: 1.14rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .garden-plate {
+    height: 200px;
+  }
+
+  .luu-bach {
+    min-height: 148px;
+    padding: 24px 20px;
+  }
+
+  .copy-btn span {
+    display: none;
+  }
+
+  .achievement-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   TÔN TRỌNG GIẢM CHUYỂN ĐỘNG & MÁY YẾU
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-main {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .cursor-mist,
+  .ripple-layer {
+    display: none !important;
+  }
+}

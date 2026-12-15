@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Hoàng Việt — Portfolio Cá nhân</title>
+  <meta name="description" content="Trang Portfolio cá nhân của Trần Hoàng Việt với mỹ học Thiên Thanh thời Tống tối giản, thanh tao." />
+  <meta name="theme-color" content="#dde7e4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung-chinh">Chuyển đến nội dung chính</a>
+
+  <!-- Lớp hiệu ứng nền nhẹ theo con trỏ (tự ẩn trên máy yếu / cảm ứng / giảm chuyển động) -->
+  <div class="cursor-mist" id="cursor-mist" aria-hidden="true"></div>
+  <div class="ripple-layer" id="ripple-layer" aria-hidden="true"></div>
+
+  <!-- Thanh điều hướng thanh thoát -->
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a href="#mo-dau" class="brand" aria-label="Về đầu trang — Trần Hoàng Việt">
+        <span class="seal-mini" id="nav-seal" aria-hidden="true">越</span>
+        <span class="brand-name" id="nav-name">Trần Hoàng Việt</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu" class="nav-link" data-section="gioi-thieu">Giới thiệu</a>
+        <a href="#ky-nang" class="nav-link" data-section="ky-nang">Kỹ năng</a>
+        <a href="#thanh-tich" class="nav-link" data-section="thanh-tich">Thành tích</a>
+        <a href="#lien-he" class="nav-link" data-section="lien-he">Liên hệ</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Mở trình đơn điều hướng"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Điều hướng di động" hidden>
+      <div class="wrap mobile-nav-inner">
+        <a href="#gioi-thieu" class="mobile-nav-link">Giới thiệu</a>
+        <a href="#ky-nang" class="mobile-nav-link">Kỹ năng</a>
+        <a href="#thanh-tich" class="mobile-nav-link">Thành tích</a>
+        <a href="#lien-he" class="mobile-nav-link">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="noi-dung-chinh">
+    <!-- ===================================================================
+         MÀN HÌNH 1 — PHẦN MỞ ĐẦU (THIÊN THANH · SƠN THỦY MÂY MÙ)
+         =================================================================== -->
+    <section id="mo-dau" class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="assets/hero-huangshan.jpg"
+          alt=""
+          class="hero-backdrop-img"
+          id="hero-parallax-img"
+          width="1920"
+          height="1271"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="hero-veil"></div>
+        <div class="hero-mist-veil" id="hero-mist-veil"></div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-main">
+          <div class="hero-avatar-slot" id="hero-avatar-slot" hidden></div>
+
+          <div class="hero-heading-row">
+            <h1 id="hero-title" class="hero-title">Trần Hoàng Việt</h1>
+            <button
+              type="button"
+              class="seal-stamp"
+              id="hero-seal"
+              aria-label="Ấn triện chữ Việt — Bấm để xem lời đề Thiên Thanh"
+            >
+              <span class="seal-inner" id="hero-seal-char" aria-hidden="true">越</span>
+            </button>
+          </div>
+
+          <p class="hero-epigraph" id="hero-epigraph">
+            Vũ quá thiên thanh — Lặng lẽ tích lũy, thong dong tiến bước.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#thu-an" class="btn btn-primary">
+              <span>Mở thư án</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 4v11M5.5 11.5L10 16l4.5-4.5" />
+              </svg>
+            </a>
+            <a href="#lien-he" class="btn btn-secondary">
+              <span>Kết nối liên hệ</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-marginalia" aria-hidden="true">
+          <span class="marginalia-rule"></span>
+          <span class="marginalia-text">天青 · 留白</span>
+          <span class="marginalia-rule marginalia-rule-short"></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MÀN HÌNH 2 — THƯ ÁN: GIỚI THIỆU (序) & LIÊN HỆ (訊)
+         =================================================================== -->
+    <section id="thu-an" class="desk-section" aria-label="Thư án cá nhân">
+      <div class="wrap">
+        <div class="garden-plate">
+          <img
+            src="assets/garden-suzhou.jpg"
+            alt="Đình cổ mái ngói cong soi bóng mặt nước trong khu vườn truyền thống Tô Châu"
+            class="garden-plate-img"
+            width="1440"
+            height="860"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="desk-grid">
+          <!-- Cột trái: Giới thiệu -->
+          <article id="gioi-thieu" class="desk-column desk-intro" aria-labelledby="heading-intro">
+            <div class="section-head">
+              <h2 id="heading-intro" class="section-title">Giới thiệu</h2>
+              <span class="hanzi-mark" aria-hidden="true">序</span>
+            </div>
+            <div id="intro-body" class="intro-body"></div>
+          </article>
+
+          <!-- Cột phải: Liên hệ -->
+          <aside id="lien-he" class="desk-column desk-contact" aria-labelledby="heading-contact">
+            <div class="section-head">
+              <h2 id="heading-contact" class="section-title">Liên hệ</h2>
+              <span class="hanzi-mark" aria-hidden="true">訊</span>
+            </div>
+            <ul id="contact-list" class="contact-list" aria-label="Các kênh liên hệ cá nhân"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MÀN HÌNH 3 — SONG CỘT: KỸ NĂNG (技) & THÀNH TÍCH (績)
+         =================================================================== -->
+    <section id="ho-so" class="folio-section" aria-label="Kỹ năng và thành tích">
+      <div class="wrap">
+        <div class="folio-spread">
+          <!-- Cột trái: Kỹ năng -->
+          <div id="ky-nang" class="folio-col" aria-labelledby="heading-skills">
+            <div class="section-head">
+              <h2 id="heading-skills" class="section-title">Kỹ năng</h2>
+              <span class="hanzi-mark" aria-hidden="true">技</span>
+            </div>
+            <div id="skills-body" class="folio-body"></div>
+          </div>
+
+          <div class="folio-divider" aria-hidden="true"></div>
+
+          <!-- Cột phải: Thành tích -->
+          <div id="thanh-tich" class="folio-col" aria-labelledby="heading-achievements">
+            <div class="section-head">
+              <h2 id="heading-achievements" class="section-title">Thành tích</h2>
+              <span class="hanzi-mark" aria-hidden="true">績</span>
+            </div>
+            <div id="achievements-body" class="folio-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lạc khoản cuối trang -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-identity">
+        <span class="seal-mini seal-mini-quiet" id="footer-seal" aria-hidden="true">越</span>
+        <span class="footer-name" id="footer-name">Trần Hoàng Việt</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-tag">Thiên Thanh</span>
+      </div>
+      <p class="footer-credits">
+        Ảnh tư liệu CC0: Hoàng Sơn (Wei Pan / Wikimedia Commons) · Vườn cổ Tô Châu (Jason Zhang / Wikimedia Commons).
+      </p>
+    </div>
+  </footer>
+
+  <!-- Thông báo nổi tinh tế khi sao chép liên hệ hoặc chạm ấn triện -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
